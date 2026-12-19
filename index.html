@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f1e6" />
+    <meta name="description" content="Johnny Builds to Mars — an interactive storybook for curious kids." />
+    <title>Johnny Builds to Mars — Interactive Storybook</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell" id="app">
+      <header class="topbar">
+        <a class="brand" href="#story" aria-label="Johnny Builds to Mars home">
+          <span class="brand-mark" aria-hidden="true"><span>JB</span><i></i></span>
+          <span class="brand-copy"><strong>JOHNNY BUILDS</strong><em>to Mars</em></span>
+        </a>
+
+        <div class="topbar-center" aria-label="Story progress">
+          <span class="topbar-label">MISSION LOG</span>
+          <div class="progress-track"><span id="topProgress"></span></div>
+          <span class="topbar-page" id="topPage">01 / 05</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-button" id="soundToggle" type="button" aria-pressed="true" aria-label="Turn sound off">
+            <span class="sound-icon" aria-hidden="true">◖)))</span>
+            <span class="button-label">Sound on</span>
+          </button>
+          <button class="menu-button" id="howToPlay" type="button"><span class="menu-dot"></span>How to play</button>
+        </div>
+      </header>
+
+      <main class="story-wrap" id="story">
+        <section class="intro-column" aria-labelledby="storyTitle">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span id="chapterLabel">CHAPTER ONE</span><span class="eyebrow-line"></span></div>
+          <p class="intro-kicker" id="storyKicker">A VERY BIG IDEA</p>
+          <h1 id="storyTitle">Johnny<br /><span>Builds</span> to Mars</h1>
+          <p class="intro-body" id="storyBody">Johnny has a toolbox, a head full of moon-sized ideas, and one very important question: what if Mars isn't so far away after all?</p>
+
+          <div class="read-aloud-card">
+            <div class="read-aloud-icon" aria-hidden="true">↗</div>
+            <div><span>YOUR MISSION</span><strong id="missionText">Tap around Johnny's workbench.</strong></div>
+          </div>
+
+          <div class="intro-actions">
+            <button class="primary-button" id="nextButton" type="button"><span id="nextButtonText">Start the story</span><span aria-hidden="true">→</span></button>
+            <button class="text-button" id="readButton" type="button"><span class="play-pip">▶</span><span id="readButtonText">Read it aloud</span></button>
+          </div>
+
+          <div class="chapter-list" aria-label="Story chapters">
+            <button class="chapter-dot is-active" type="button" data-page="0" aria-label="Go to chapter one"><span>01</span><small>The idea</small></button>
+            <button class="chapter-dot" type="button" data-page="1" aria-label="Go to chapter two"><span>02</span><small>Build it</small></button>
+            <button class="chapter-dot" type="button" data-page="2" aria-label="Go to chapter three"><span>03</span><small>Power up</small></button>
+            <button class="chapter-dot" type="button" data-page="3" aria-label="Go to chapter four"><span>04</span><small>Blast off</small></button>
+            <button class="chapter-dot" type="button" data-page="4" aria-label="Go to chapter five"><span>05</span><small>Mars</small></button>
+          </div>
+        </section>
+
+        <section class="book-column" aria-label="Interactive story page">
+          <div class="book-meta"><span id="pageMeta">PAGE 01</span><span class="meta-rule"></span><span id="pageHint">EXPLORE THE WORKBENCH</span></div>
+          <div class="book-page" id="bookPage">
+            <div class="page-corner" aria-hidden="true"></div>
+            <div class="scene" id="scene" aria-live="polite"></div>
+            <div class="page-caption">
+              <span class="caption-number" id="captionNumber">01</span>
+              <div><strong id="captionTitle">Every adventure starts with a scribble.</strong><span id="captionText">Johnny's notebook is ready for a new idea. Can you spot the tiny Mars doodle?</span></div>
+            </div>
+          </div>
+          <div class="book-controls">
+            <button class="round-button" id="prevButton" type="button" aria-label="Previous page">←</button>
+            <div class="tap-note"><span class="hand-icon" aria-hidden="true">☝</span><span id="tapNote">Tap the wiggly bits</span></div>
+            <button class="round-button" id="nextRoundButton" type="button" aria-label="Next page">→</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer-note"><span>Made for curious minds</span><span class="footer-star">✦</span><span>Every tap is part of the story</span></footer>
+    </div>
+
+    <div class="modal-backdrop" id="helpModal" hidden>
+      <section class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+        <button class="modal-close" id="closeModal" type="button" aria-label="Close help">×</button>
+        <span class="modal-sticker" aria-hidden="true">★</span>
+        <p class="eyebrow modal-eyebrow">MISSION BRIEFING</p>
+        <h2 id="helpTitle">How to play</h2>
+        <p>Read the little bit of story, then explore the page. Tap the glowing objects to help Johnny get to Mars.</p>
+        <div class="help-steps">
+          <div><span>01</span><strong>Read</strong><small>Follow the story words.</small></div>
+          <div><span>02</span><strong>Tap</strong><small>Find the wiggly things.</small></div>
+          <div><span>03</span><strong>Build</strong><small>Help finish the mission.</small></div>
+        </div>
+        <button class="primary-button modal-button" id="gotItButton" type="button"><span>Let's go</span><span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
